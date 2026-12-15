@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f6f1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="DAYNOTE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>DAYNOTE — Your Life, Organized</title>
+<style>
+:root{--bg:#f7f6f1;--card:#fffefa;--ink:#303b32;--muted:#899187;--line:#e9e7df;--sage:#718873;--sage-pale:#e9eee7;--blue:#e9eff3;--sand:#f3ece1;--red:#b8796d;--shadow:0 8px 28px #28352f0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:88px}
+header{padding:20px 20px 12px;display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:auto}
+.brand{font-size:25px;letter-spacing:2px;font-weight:750}.tag{font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:3px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--sage-pale);display:grid;place-items:center;color:var(--sage)}
+main{max-width:760px;margin:auto;padding:8px 16px 24px}
+.topline{display:flex;justify-content:space-between;align-items:end;margin:12px 4px 18px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--muted)}h1{font-size:27px;margin:5px 0 0;font-weight:650;letter-spacing:-.6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.monthbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.monthname{font-size:19px;font-weight:650}.year{font-size:11px;color:var(--muted);margin-top:3px}
+.iconbtn{border:0;background:#f1f1eb;border-radius:50%;width:34px;height:34px;color:var(--ink);font-size:18px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.weekday{text-align:center;font-size:10px;color:var(--muted);padding:7px 0}
+.day{border:0;background:transparent;min-height:42px;border-radius:12px;color:var(--ink);font-size:13px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.day.selected{background:var(--sage);color:white;font-weight:700}.day.today:not(.selected){background:var(--sage-pale)}.dots{display:flex;gap:3px;height:4px}.dot{width:4px;height:4px;border-radius:50%;background:var(--sage)}.selected .dot{background:#fff}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 12px}.sectionhead h2{font-size:18px;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:4px}
+.primary{border:0;background:var(--sage);color:white;padding:10px 14px;border-radius:12px;font-weight:600}
+.filters{display:flex;gap:7px;margin:12px 0}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 13px;border-radius:20px;font-size:12px}.filter.active{background:var(--sage-pale);color:#526b59;border-color:transparent;font-weight:650}
+.event{display:flex;gap:11px;align-items:center;background:white;border:1px solid var(--line);border-radius:15px;padding:12px;margin-bottom:8px}.check{width:23px;height:23px;border:1.5px solid #b8c1b5;border-radius:50%;background:white;flex:none;color:white}.check.done{background:var(--sage);border-color:var(--sage)}.eventbody{flex:1;min-width:0}.eventtitle{font-size:13px;font-weight:600;overflow-wrap:anywhere}.eventtitle.done{text-decoration:line-through;color:#a5aaa2}.meta{display:flex;align-items:center;gap:7px;margin-top:5px;font-size:10px;color:var(--muted)}.pill{padding:3px 8px;border-radius:20px;background:var(--blue);color:#617887}.pill.life{background:var(--sage-pale);color:#627963}.pill.personal{background:var(--sand);color:#927b5d}
+.empty{text-align:center;color:var(--muted);font-size:12px;padding:25px 8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fbfaf6f2;backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}
+.navinner{width:100%;max-width:650px;display:grid;grid-template-columns:repeat(4,1fr)}.navitem{border:0;background:none;color:#92998f;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px}.navitem b{font-size:18px;font-weight:400}.navitem.active{color:var(--sage);font-weight:700}
+.view{display:none}.view.active{display:block}
+.row{display:flex;gap:8px;align-items:center}.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:14px}.stat strong{font-size:23px;display:block;margin-top:6px}.stat span{font-size:11px;color:var(--muted)}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;color:var(--ink);font:inherit;font-size:13px;outline:none}label{font-size:11px;color:var(--muted);display:block;margin:10px 0 6px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions{display:flex;gap:8px;margin-top:14px}.secondary{border:1px solid var(--line);background:transparent;border-radius:12px;padding:10px 14px;color:var(--muted)}
+.taskrow{display:flex;align-items:center;gap:10px;padding:13px 2px;border-bottom:1px solid var(--line)}.taskrow:last-child{border:0}
+.modal{position:fixed;inset:0;background:#17201866;display:none;align-items:end;justify-content:center;z-index:10}.modal.open{display:flex}.sheet{background:var(--bg);width:100%;max-width:600px;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}.sheethead{display:flex;justify-content:space-between;align-items:center}.sheet h2{font-size:19px;margin:0}.close{border:0;background:#ecece5;border-radius:50%;width:32px;height:32px;font-size:18px}
+.notice{font-size:11px;line-height:1.6;color:var(--muted);padding:10px 2px}
+@media(min-width:700px){main{padding-top:18px}.modal{align-items:center}.sheet{border-radius:24px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">DAYNOTE.</div><div class="tag">YOUR LIFE, ORGANIZED</div></div><div class="avatar">✳</div></header>
+<main>
+<section id="calendarView" class="view active">
+ <div class="topline"><div><div class="eyebrow">YOUR DAILY SPACE</div><h1>Calendar</h1></div><button class="primary" id="addBtn">＋ 新增</button></div>
+ <div class="card">
+  <div class="monthbar"><div><div class="monthname" id="monthName"></div><div class="year" id="yearName"></div></div><div class="row"><button class="iconbtn" id="prev">‹</button><button class="iconbtn" id="next">›</button></div></div>
+  <div class="calendar" id="calendar"></div>
+ </div>
+ <div class="sectionhead"><div><h2 id="selectedHeading">今日安排</h2><div class="sub" id="selectedSub"></div></div></div>
+ <div class="filters"><button class="filter active" data-filter="全部">全部</button><button class="filter" data-filter="工作">工作</button><button class="filter" data-filter="生活">生活</button></div>
+ <div id="events"></div>
+</section>
+<section id="tasksView" class="view">
+ <div class="topline"><div><div class="eyebrow">STAY ON TRACK</div><h1>Tasks</h1></div><button class="primary" id="addTaskBtn">＋ 新增</button></div>
+ <div class="card"><div class="sectionhead"><div><h2>任務總覽</h2><div class="sub">點選圓圈即可完成任務</div></div></div><div class="statgrid"><div class="stat"><span>待完成</span><strong id="pendingCount">0</strong></div><div class="stat"><span>已完成</span><strong id="doneCount">0</strong></div></div></div>
+ <div id="allTasks" class="card"></div>
+</section>
+<section id="insightsView" class="view">
+ <div class="topline"><div><div class="eyebrow">A LITTLE PROGRESS</div><h1>Insights</h1></div></div>
+ <div class="card"><h2 style="font-size:16px">本月概況</h2><div class="statgrid"><div class="stat"><span>行程總數</span><strong id="totalCount">0</strong></div><div class="stat"><span>完成率</span><strong id="completion">0%</strong></div></div></div>
+ <div class="card"><h2 style="font-size:16px">使用小提醒</h2><p class="notice">先把重要的事安排好，也記得替自己留白。DAYNOTE 目前將資料保存在這台裝置的瀏覽器中。</p></div>
+</section>
+<section id="settingsView" class="view">
+ <div class="topline"><div><div class="eyebrow">YOUR SPACE</div><h1>Settings</h1></div></div>
+ <div class="card"><h2 style="font-size:16px">資料管理</h2><p class="notice">目前版本使用本機儲存。清除瀏覽器資料或更換裝置前，請先匯出備份。</p><div class="actions"><button class="primary" id="exportBtn">匯出備份 JSON</button><button class="secondary" id="importBtn">匯入備份</button><input type="file" id="fileInput" accept=".json,application/json" hidden></div></div>
+ <div class="card"><h2 style="font-size:16px">關於 DAYNOTE</h2><p class="notice">個人工作與生活管理工具 · 韓系極簡風格<br>版本 0.1.0 · 本機資料版</p></div>
+</section>
+</main>
+<nav><div class="navinner">
+ <button class="navitem active" data-view="calendarView"><b>▦</b>Calendar</button>
+ <button class="navitem" data-view="tasksView"><b>✓</b>Tasks</button>
+ <button class="navitem" data-view="insightsView"><b>◷</b>Insights</button>
+ <button class="navitem" data-view="settingsView"><b>☼</b>My</button>
+</div></nav>
+<div class="modal" id="modal"><div class="sheet">
+ <div class="sheethead"><h2 id="formTitle">新增行程</h2><button class="close" id="closeModal">×</button></div>
+ <form id="eventForm">
+  <input type="hidden" id="eventId">
+  <label for="title">事項名稱</label><input id="title" required maxlength="100" placeholder="例如：專案會議、運動、繳帳單">
+  <div class="formrow"><div><label for="date">日期</label><input id="date" type="date" required></div><div><label for="time">時間</label><input id="time" type="time" value="09:00"></div></div>
+  <div class="formrow"><div><label for="category">分類</label><select id="category"><option>工作</option><option>生活</option><option>個人</option></select></div><div><label for="priority">優先級</label><select id="priority"><option>一般</option><option>重要</option><option>緊急</option></select></div></div>
+  <label for="notes">備註（選填）</label><textarea id="notes" rows="3" placeholder="補充資訊、地點或準備事項"></textarea>
+  <div class="actions"><button class="primary" type="submit" style="flex:1">儲存</button><button class="secondary" type="button" id="deleteBtn" style="display:none">刪除</button></div>
+ </form>
+</div></div>
+<script>
+const $=s=>document.querySelector(s);
+const today=new Date();let shown=new Date(today.getFullYear(),today.getMonth(),1);let selected=new Date(today.getFullYear(),today.getMonth(),today.getDate());let filter="全部";
+let items=JSON.parse(localStorage.getItem("daynote_items")||"[]");
+function key(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function save(){localStorage.setItem("daynote_items",JSON.stringify(items));render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const y=shown.getFullYear(),m=shown.getMonth();$("#monthName").textContent=shown.toLocaleDateString("en-US",{month:"long"});$("#yearName").textContent=y+" · MY SCHEDULE";
+ const cal=$("#calendar");cal.innerHTML=["日","一","二","三","四","五","六"].map(x=>`<div class="weekday">${x}</div>`).join("");
+ const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+ for(let i=0;i<first;i++)cal.insertAdjacentHTML("beforeend","<div></div>");
+ for(let d=1;d<=days;d++){let dt=new Date(y,m,d),k=key(dt),has=items.some(x=>x.date===k),sel=key(dt)===key(selected),ist=key(dt)===key(today);cal.insertAdjacentHTML("beforeend",`<button class="day ${sel?'selected':''} ${ist?'today':''}" data-day="${d}">${d}<span class="dots">${has?'<i class="dot"></i>':''}</span></button>`)}
+ cal.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{selected=new Date(y,m,+b.dataset.day);render()});
+ $("#selectedHeading").textContent=`${selected.getMonth()+1}月${selected.getDate()}日 · 行程`;
+ $("#selectedSub").textContent=selected.toLocaleDateString("zh-TW",{weekday:"long",year:"numeric"});
+ const dayItems=items.filter(x=>x.date===key(selected)&&(filter==="全部"||x.category===filter)).sort((a,b)=>(a.time||"").localeCompare(b.time||""));
+ $("#events").innerHTML=dayItems.length?dayItems.map(card).join(""):'<div class="empty">今天還沒有安排，留一點空白給自己。<br>點選「新增」開始規劃。</div>';
+ $("#events").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>toggle(b.dataset.toggle));
+ $("#events").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openForm(b.dataset.edit));
+ const sorted=[...items].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ $("#allTasks").innerHTML=sorted.length?sorted.map(x=>`<div class="taskrow"><button class="check ${x.done?'done':''}" data-toggle="${x.id}">${x.done?'✓':''}</button><div class="eventbody" data-edit="${x.id}"><div class="eventtitle ${x.done?'done':''}">${esc(x.title)}</div><div class="meta">${x.date} · ${x.time||'未設定'} <span class="pill ${x.category==='生活'?'life':x.category==='個人'?'personal':''}">${x.category}</span></div></div></div>`).join(""):'<div class="empty">尚無任務</div>';
+ $("#allTasks").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>toggle(b.dataset.toggle));
+ $("#allTasks").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openForm(b.dataset.edit));
+ $("#pendingCount").textContent=items.filter(x=>!x.done).length;$("#doneCount").textContent=items.filter(x=>x.done).length;
+ $("#totalCount").textContent=items.length;$("#completion").textContent=(items.length?Math.round(items.filter(x=>x.done).length/items.length*100):0)+"%";
+}
+function card(x){return `<div class="event"><button class="check ${x.done?'done':''}" data-toggle="${x.id}">${x.done?'✓':''}</button><div class="eventbody" data-edit="${x.id}"><div class="eventtitle ${x.done?'done':''}">${esc(x.title)}</div><div class="meta">${x.time||'未設定'} <span class="pill ${x.category==='生活'?'life':x.category==='個人'?'personal':''}">${x.category}</span>${x.priority==='緊急'?' · ⚑ 緊急':''}</div></div><button class="iconbtn" data-edit="${x.id}">›</button></div>`}
+function toggle(id){let x=items.find(x=>x.id===id);if(x){x.done=!x.done;save()}}
+function openForm(id){let x=items.find(x=>x.id===id);$("#eventForm").reset();$("#eventId").value=x?.id||"";$("#formTitle").textContent=x?"編輯行程":"新增行程";$("#title").value=x?.title||"";$("#date").value=x?.date||key(selected);$("#time").value=x?.time||"09:00";$("#category").value=x?.category||"工作";$("#priority").value=x?.priority||"一般";$("#notes").value=x?.notes||"";$("#deleteBtn").style.display=x?"block":"none";$("#modal").classList.add("open")}
+function closeForm(){$("#modal").classList.remove("open")}
+$("#addBtn").onclick=$("#addTaskBtn").onclick=()=>openForm();$("#closeModal").onclick=closeForm;$("#modal").onclick=e=>{if(e.target.id==="modal")closeForm()};
+$("#eventForm").onsubmit=e=>{e.preventDefault();let id=$("#eventId").value;let obj={id:id||crypto.randomUUID(),title:$("#title").value.trim(),date:$("#date").value,time:$("#time").value,category:$("#category").value,priority:$("#priority").value,notes:$("#notes").value,done:id?(items.find(x=>x.id===id)?.done||false):false};if(id)items=items.map(x=>x.id===id?obj:x);else items.push(obj);selected=new Date(obj.date+"T12:00:00");shown=new Date(selected.getFullYear(),selected.getMonth(),1);closeForm();save()};
+$("#deleteBtn").onclick=()=>{let id=$("#eventId").value;if(id&&confirm("確定刪除這筆行程？")){items=items.filter(x=>x.id!==id);closeForm();save()}};
+$("#prev").onclick=()=>{shown.setMonth(shown.getMonth()-1);selected=new Date(shown.getFullYear(),shown.getMonth(),1);render()};$("#next").onclick=()=>{shown.setMonth(shown.getMonth()+1);selected=new Date(shown.getFullYear(),shown.getMonth(),1);render()};
+document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
+document.querySelectorAll(".navitem").forEach(b=>b.onclick=()=>{document.querySelectorAll(".navitem").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.view))});
+$("#exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify(items,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="daynote-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("#importBtn").onclick=()=>$("#fileInput").click();$("#fileInput").onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data))throw 0;if(confirm("匯入會取代目前資料，確定繼續？")){items=data;save();alert("匯入完成")}}catch{alert("檔案格式不正確")}e.target.value=""};
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+render();
+</script>
+</body></html>
